@@ -4,7 +4,7 @@ A single-file, mobile-first, animated digital wedding invitation in Hindi (Devan
 
 No build step. No framework. One `index.html` plus your media files.
 
-**Live demo:** https://thesurajdev.github.io/wedding-invite/
+**Live demo:** https://nirajpm.github.io/kajal-niraj-wedding/
 
 ---
 
@@ -48,7 +48,7 @@ File names are examples. You can use any names as long as `index.html` points to
 
 1. **Fork or clone** this repo.
    ```bash
-   git clone https://github.com/thesurajdev/wedding-invite.git
+   git clone
    cd wedding-invite
    ```
 2. **Edit the config** in `index.html` (see below). Everything editable is in one JSON block.
@@ -68,10 +68,11 @@ All content lives in one place, the `<script id="wedding-config" type="applicati
 
 ```json
 {
+ 
   "couple": {
-    "brideName": "पलक",
-    "groomName": "सूरज",
-    "coupleShort": "Palak weds Suraj"
+    "brideName": "काजल",
+    "groomName": "नीरज",
+    "coupleShort": "Kajal weds Niraj"
   },
   "hosts": {
     "blessingsLine": "माता-पिता एवं समस्त परिवारजनों के आशीर्वाद से",
@@ -79,14 +80,14 @@ All content lives in one place, the `<script id="wedding-config" type="applicati
   },
   "event": {
     "titleHindi": "शुभ विवाह",
-    "dateDisplay": "21 November 2026, Saturday",
-    "cityLine": "नई दिल्ली"
+    "dateDisplay": "27 February 2027, Saturday",
+    "cityLine": "मीरा रोड, मुंबई"
   },
   "venue": {
-    "name": "Venue name",
-    "city": "Full address",
-    "mapQuery": "",
-    "mapLink": "https://maps.app.goo.gl/xxxx",
+    "name": "Shree Balaji Lawn",
+    "city": "Mira Road, Mumbai, Maharashtra",
+    "mapQuery": "Shree Balaji Lawn Mira Road",
+    "mapLink": "https://google.com",
     "parkingNote": "Valet parking available at venue"
   },
   "schedule": {
@@ -94,10 +95,26 @@ All content lives in one place, the `<script id="wedding-config" type="applicati
       {
         "title": "हल्दी समारोह",
         "titleEnglish": "HALDI CEREMONY",
-        "dateDisplay": "20 नवंबर 2026, शुक्रवार",
-        "dateISO": "2026-11-20T11:00:00+05:30",
+        "dateDisplay": "25 फरवरी 2027, गुरुवार",
+        "dateISO": "2027-02-25T11:00:00+05:30",
         "timeDisplay": "प्रातः 11:00 बजे",
-        "venueLine": "Residence, Vikaspuri"
+        "venueLine": "Shree Balaji Lawn, Mira Road"
+      },
+      {
+        "title": "मेहंदी एवं संगीत",
+        "titleEnglish": "MEHENDI & SANGEET",
+        "dateDisplay": "26 फरवरी 2027, शुक्रवार",
+        "dateISO": "2027-02-26T19:00:00+05:30",
+        "timeDisplay": "संध्या 7:00 बजे",
+        "venueLine": "Shree Balaji Lawn, Mira Road"
+      },
+      {
+        "title": "शुभ विवाह",
+        "titleEnglish": "WEDDING CEREMONY",
+        "dateDisplay": "27 फरवरी 2027, शनिवार",
+        "dateISO": "2027-02-27T18:00:00+05:30",
+        "timeDisplay": "संध्या 6:00 बजे से",
+        "venueLine": "Shree Balaji Lawn, Mira Road"
       }
     ]
   },
@@ -253,8 +270,6 @@ The couple's photos, names, personal details and any music or video in the origi
 
 ---
 
-## 🙏 Credits
 
-Built by [Suraj Kumar](https://github.com/thesurajdev) for the wedding of Palak and Suraj.
 
 *॥ शुभमस्तु ॥*
