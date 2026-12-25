@@ -674,6 +674,46 @@
     <div id="introPetals" class="petals-layer z-[4]"></div>
   </section>
 
+<!-- ROYAL LIVE COUNTDOWN SECTION -->
+<section id="countdown-section" class="py-10 px-4 text-center relative z-10">
+  <div class="max-w-lg mx-auto rounded-2xl border border-[#C9A34E]/70 bg-gradient-to-b from-[#3A0B12]/95 to-[#24060A]/95 p-6 sm:p-8 shadow-[0_12px_35px_rgba(0,0,0,0.5)]">
+    
+    <!-- Decorative Header -->
+    <p class="text-xs tracking-[0.2em] uppercase text-[#F4B94D]/90 mb-1" style="font-family: 'Cormorant Garamond', serif;">
+      Counting Down To Forever
+    </p>
+    <h2 class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F0D896] via-[#E8961F] to-[#F0D896] mb-1" style="font-family: 'Yatra One', serif;">
+      शुभ घड़ी की प्रतीक्षा
+    </h2>
+    <div class="w-24 h-[1px] mx-auto my-3 bg-gradient-to-r from-transparent via-[#C9A34E] to-transparent"></div>
+
+    <!-- 4-Box Countdown Grid -->
+    <div id="royal-countdown" class="grid grid-cols-4 gap-2 sm:gap-4 mt-5">
+      <div class="rounded-xl border border-[#C9A34E]/50 bg-[#2A070C]/80 py-3 px-1 shadow-inner">
+        <span id="cd-days" class="block text-2xl sm:text-4xl font-bold text-[#F0D896]" style="font-family: 'Yatra One', serif;">00</span>
+        <span class="block text-[11px] sm:text-xs text-[#F6EEDD]/80 mt-1" style="font-family: 'Mukta', sans-serif;">दिन • Days</span>
+      </div>
+      <div class="rounded-xl border border-[#C9A34E]/50 bg-[#2A070C]/80 py-3 px-1 shadow-inner">
+        <span id="cd-hours" class="block text-2xl sm:text-4xl font-bold text-[#F0D896]" style="font-family: 'Yatra One', serif;">00</span>
+        <span class="block text-[11px] sm:text-xs text-[#F6EEDD]/80 mt-1" style="font-family: 'Mukta', sans-serif;">घंटे • Hrs</span>
+      </div>
+      <div class="rounded-xl border border-[#C9A34E]/50 bg-[#2A070C]/80 py-3 px-1 shadow-inner">
+        <span id="cd-mins" class="block text-2xl sm:text-4xl font-bold text-[#F0D896]" style="font-family: 'Yatra One', serif;">00</span>
+        <span class="block text-[11px] sm:text-xs text-[#F6EEDD]/80 mt-1" style="font-family: 'Mukta', sans-serif;">मिनट • Mins</span>
+      </div>
+      <div class="rounded-xl border border-[#C9A34E]/50 bg-[#2A070C]/80 py-3 px-1 shadow-inner">
+        <span id="cd-secs" class="block text-2xl sm:text-4xl font-bold text-[#E8961F]" style="font-family: 'Yatra One', serif;">00</span>
+        <span class="block text-[11px] sm:text-xs text-[#F6EEDD]/80 mt-1" style="font-family: 'Mukta', sans-serif;">सेकंड • Secs</span>
+      </div>
+    </div>
+
+    <!-- Bottom Subtitle -->
+    <p class="text-xs sm:text-sm text-[#F6EEDD]/85 mt-4" style="font-family: 'Mukta', sans-serif;">
+      27 फरवरी 2027 • सायं 6:00 बजे
+    </p>
+  </div>
+</section>
+
   <!-- ============ CEREMONY CAROUSEL ============
        Mobile: swipeable card. Desktop: event list left, large card right. -->
   <section id="ceremony-section" class="js-parallax-section snap-section relative min-h-screen flex flex-col items-center justify-center text-center px-5 py-16 sm:py-0 overflow-hidden">
@@ -1677,6 +1717,37 @@
 
 })();
 </script>
+  <script>
+    (function() {
+      const targetDate = new Date("2027-02-27T18:00:00+05:30").getTime();
+
+      function updateRoyalCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        const container = document.getElementById("royal-countdown");
+        if (!container) return;
+
+        if (diff <= 0) {
+          container.innerHTML = '<div class="col-span-4 py-3 text-lg sm:text-xl font-bold text-[#F0D896]" style="font-family: \'Yatra One\', serif;">॥ शुभ विवाह संपन्न ॥</div>';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+
+      updateRoyalCountdown();
+      setInterval(updateRoyalCountdown, 1000);
+    })();
+  </script>
 
 </body>
 </html>
